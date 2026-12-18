@@ -1,1 +1,11 @@
 run_id,date,model,pretrained,frozen,augmentation,dropout,lr,epochs,batch_size,img_size,seed,best_epoch,val_loss,val_acc,val_macro_f1,status,notes
+cnn_s0,2026-12-18T16:37,cnn,False,False,True,0.3,0.001,25,32,224,0,15,0.3724,0.8889,0.8742,ok,3.7 min on mps
+resnet18_s0,2026-12-18T16:39,resnet18,True,False,True,,0.0001,12,32,224,0,7,0.1416,0.9487,0.9415,ok,2.2 min on mps
+cnn_s1,2026-12-18T16:43,cnn,False,False,True,0.3,0.001,25,32,224,1,24,0.3611,0.8974,0.8875,ok,3.7 min on mps
+resnet18_s1,2026-12-18T16:45,resnet18,True,False,True,,0.0001,12,32,224,1,10,0.154,0.9402,0.934,ok,2.3 min on mps
+cnn_s2,2026-12-18T16:49,cnn,False,False,True,0.3,0.001,25,32,224,2,23,0.389,0.8547,0.8488,ok,3.7 min on mps
+resnet18_s2,2026-12-18T16:51,resnet18,True,False,True,,0.0001,12,32,224,2,9,0.1188,0.9658,0.9642,ok,2.2 min on mps
+resnet18_frozen_s0,2026-12-18T16:53,resnet18,True,True,True,,0.001,12,32,224,0,12,0.8788,0.6923,0.6804,ok,1.3 min on mps
+resnet18_noaug_s0,2026-12-18T16:55,resnet18,True,False,False,,0.0001,12,32,224,0,8,0.2831,0.9145,0.9058,ok,2.4 min on mps
+mobilenet_v2_s0,2026-12-18T17:00,mobilenet_v2,True,False,True,,0.0001,12,32,224,0,10,0.1802,0.9658,0.9641,ok,4.6 min on mps
+efficientnet_b0_s0,2026-12-18T17:46,efficientnet_b0,True,False,True,,0.0001,12,32,224,0,9,0.1514,0.9573,0.9507,ok,46.3 min on mps

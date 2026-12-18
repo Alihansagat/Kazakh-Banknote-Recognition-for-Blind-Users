@@ -1,0 +1,20 @@
+n,file,batch,label,pred,confidence,cause,condition,detail
+1,500/web_500_01.png,B,500,10000,0.9194,look-alike (blue notes 500/10000/20000),"flat close-up, no background","flat scan, portrait, no background"
+2,500/web_500_06.png,B,500,10000,0.9033,look-alike (blue notes 500/10000/20000),"flat close-up, no background","flat scan, no background"
+3,500/photo_53_2026-12-18_15-27-26.jpg,A,500,10000,0.7076,look-alike (blue notes 500/10000/20000),light/colour,"dark, note in hand, partly covered"
+4,10000/web_10000_09.png,B,10000,20000,0.6955,look-alike (blue notes 500/10000/20000),"flat close-up, no background","flat close-up, no background"
+5,20000/web_20000_03.png,B,20000,10000,0.6894,look-alike (blue notes 500/10000/20000),several notes,fan of several 20000 notes in hand
+6,20000/photo_10_2026-12-18_15-27-26.jpg,A,20000,10000,0.654,look-alike (blue notes 500/10000/20000),light/colour,yellow light + text overlay (screenshot)
+7,10000/web_10000_20.png,B,10000,20000,0.6539,look-alike (blue notes 500/10000/20000),"flat close-up, no background",flat close-up on dark cloth
+8,500/photo_32_2026-12-18_15-27-26.jpg,A,500,20000,0.6044,look-alike (blue notes 500/10000/20000),background/angle,cluttered background (stamps)
+9,10000/web_10000_08.png,B,10000,20000,0.5668,look-alike (blue notes 500/10000/20000),background/angle,"close-up on cloth, slightly tilted"
+10,10000/web_10000_05.png,B,10000,20000,0.5606,look-alike (blue notes 500/10000/20000),several notes,fan of several 10000 notes
+11,500/photo_1_2026-12-18_15-27-26.jpg,A,500,20000,0.552,look-alike (blue notes 500/10000/20000),"flat close-up, no background",flat scan with black borders
+12,500/photo_52_2026-12-18_15-27-26.jpg,A,500,20000,0.5499,look-alike (blue notes 500/10000/20000),"flat close-up, no background",flat close-up on dark wood
+13,500/web_500_11.png,B,500,10000,0.5437,look-alike (blue notes 500/10000/20000),several notes,"two 500 notes stacked, flat scan"
+14,10000/web_10000_06.png,B,10000,20000,0.5248,look-alike (blue notes 500/10000/20000),several notes,thick stack of notes with rubber band
+15,10000/photo_12_2026-12-18_15-27-26.jpg,A,10000,500,0.5043,look-alike (blue notes 500/10000/20000),light/colour,"blue gloves give strong blue tint, note bent"
+16,1000/photo_38_2026-12-18_15-27-26.jpg,A,1000,5000,0.4803,background/angle (folded note),background/angle,folded 1000 on patterned cloth
+17,500/web_500_10.png,B,500,10000,0.4546,look-alike (blue notes 500/10000/20000),several notes,front and back of 500 side by side
+18,10000/photo_25_2026-12-18_15-27-26.jpg,A,10000,500,0.3699,look-alike (blue notes 500/10000/20000),light/colour,"edited image, beach background"
+19,10000/web_10000_07.png,B,10000,500,0.3659,look-alike (blue notes 500/10000/20000),background/angle,note at diagonal angle on green cloth
