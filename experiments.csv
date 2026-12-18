@@ -1,0 +1,1 @@
+run_id,date,model,pretrained,frozen,augmentation,dropout,lr,epochs,batch_size,img_size,seed,best_epoch,val_loss,val_acc,val_macro_f1,status,notes

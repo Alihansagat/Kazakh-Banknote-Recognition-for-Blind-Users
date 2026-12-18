@@ -1,0 +1,7 @@
+# training images (KBID) are not pushed - only the test set
+data/train_pool/
+*.pt
+*.pth
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
