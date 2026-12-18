@@ -21,8 +21,17 @@ data/
 scripts/
   make_split.py         train/val split grouped by shooting session
   check_leakage.py      exact + near-duplicate check test vs train/val
+  train.py              trains one model (CNN / ResNet18 / MobileNetV2 / EfficientNet-B0)
+  run_all.sh            all 10 training runs
+  evaluate.py           runs the saved models on the test set once, saves predictions
+  metrics.py            recomputes metrics from a saved predictions file (no model needed)
+  error_gallery.py      picture + table of all wrong test predictions
+runs/<run_id>/          history.csv, loss.png (and best.pt weights for the two final models)
+predictions/<run_id>.csv  every test prediction with class probabilities
+results/                test_metrics.csv, test_summary.csv, confusion matrices, error analysis
 test_labels.csv         one row per test image: label, batch, source url, note
 experiments.csv         log of every run, failed ones included
+demo.ipynb              one-cell inference demo
 requirements.txt
 ```
 
@@ -75,4 +84,53 @@ Training images (KBID) are not stored in the repo: download them from https://da
 No faces, names or serial-number lists of other people. Test photos contain no faces.
 
 ## Experiments
-Training and results will be added after the test set is committed.
+All choices (best epoch, which model is best) were made on **val**; the test set was evaluated once at the end.
+Main comparison with 3 seeds (0, 1, 2), mean ± std; other runs use seed 0. Metric: macro-F1.
+
+| Model | Val | Test (151) | Test batch A (58) | Test batch B (93) |
+|---|---|---|---|---|
+| Small CNN from scratch (baseline) | 0.870 ± 0.020 | 0.717 ± 0.018 | 0.763 ± 0.019 | 0.704 ± 0.018 |
+| **ResNet18 fine-tuned** | **0.947 ± 0.016** | **0.871 ± 0.008** | 0.881 ± 0.037 | 0.865 ± 0.032 |
+| ResNet18 frozen feature extractor | 0.680 | 0.627 | 0.567 | 0.660 |
+| ResNet18 fine-tuned, no augmentation | 0.906 | 0.766 | 0.731 | 0.780 |
+| MobileNetV2 fine-tuned | 0.964 | 0.907 | 0.922 | 0.894 |
+| EfficientNet-B0 fine-tuned | 0.951 | 0.910 | 0.933 | 0.894 |
+
+- **Main result:** the fine-tuned ResNet18 beats the CNN trained from scratch by +0.15 test macro-F1.
+- **Augmentation helps:** +0.11 test macro-F1 for ResNet18 (seed 0: 0.872 vs 0.766).
+- **Negative result:** the frozen ResNet18 feature extractor (0.627) is worse than the CNN from scratch.
+- All models drop from val to test because val comes from the same dataset as train (domain shift).
+- Loss curves: `runs/<run_id>/loss.png`. Full log: `experiments.csv`. Per-run test numbers: `results/test_metrics.csv`.
+
+### Error analysis (ResNet18, seed 0: 19 errors of 151)
+18 of 19 errors are confusions between the three blue-grey notes 500, 10000 and 20000. The model relies mostly on
+colour, not on the printed number. See `results/errors_resnet18_s0.png` and `results/errors_resnet18_s0.csv`.
+
+## Reproducibility
+- Hardware: Apple M1, 8 GB RAM (PyTorch MPS backend)
+- Python 3.13, library versions in `requirements.txt`
+- Commands (from the repo root):
+```bash
+pip install -r requirements.txt
+python scripts/make_split.py --root data/train_pool --out data/splits.csv   # train/val split, seed 42
+python scripts/check_leakage.py --splits data/splits.csv --test data/test     # 0 matches expected
+bash scripts/run_all.sh                                                       # all 10 training runs
+python scripts/evaluate.py --runs runs/*/                                     # test set, once
+python scripts/metrics.py predictions/resnet18_s0.csv                         # recompute a number from saved predictions
+python scripts/error_gallery.py predictions/resnet18_s0.csv                   # error picture + table
+```
+Single runs: `python scripts/train.py --model resnet18 --seed 0` (options: `--model cnn|resnet18|mobilenet_v2|efficientnet_b0`, `--frozen`, `--no-aug`).
+
+## Trained weights
+- ResNet18 fine-tuned, seed 0: [`runs/resnet18_s0/best.pt`](runs/resnet18_s0/best.pt)
+- MobileNetV2 fine-tuned, seed 0: [`runs/mobilenet_v2_s0/best.pt`](runs/mobilenet_v2_s0/best.pt)
+
+## Demo
+Open `demo.ipynb`, set `IMAGE` to any banknote photo and run the cell. It prints the probability of each
+class and the answer, e.g. `Answer: 5000 tenge (confidence 0.99)`. Below the 0.6 confidence threshold it
+asks to take the photo again.
+
+## AI use
+I used Claude (Anthropic) as an assistant: explaining concepts, drafting the scripts and this README,
+organising the data folders, and proposing labels and error causes, which I checked by hand.
+I ran the training and the test evaluation myself. Details are in the report.
